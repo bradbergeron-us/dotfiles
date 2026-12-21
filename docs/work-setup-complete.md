@@ -1,7 +1,7 @@
 # Complete Work Machine Setup Guide
 
 **Last Updated**: June 1, 2026
-**Target**: Work laptops with corporate proxy, internal registries, and AWS Bedrock access
+**Target**: Work laptops with corporate proxy, internal registries, and Token Conductor AI gateway access
 
 This guide walks you through setting up a fresh work laptop from a clean macOS installation to a fully configured development environment in under 30 minutes.
 
@@ -15,7 +15,7 @@ This guide walks you through setting up a fresh work laptop from a clean macOS i
 4. [Phase 2: Work Configurations](#phase-2-work-configurations)
 5. [Phase 3: Certificates](#phase-3-certificates)
 6. [Phase 4: Claude Code CLI](#phase-4-claude-code-cli)
-7. [Phase 5: AWS Configuration](#phase-5-aws-configuration)
+7. [Phase 5: Token Conductor Configuration](#phase-5-token-conductor-configuration)
 8. [Phase 6: VS Code Extensions](#phase-6-vs-code-extensions)
 9. [Verification](#verification)
 10. [Troubleshooting](#troubleshooting)
@@ -31,7 +31,7 @@ Before starting, ensure you have:
 - [ ] GitHub account with access to your dotfiles repository
 - [ ] Corporate network access (VPN if remote)
 - [ ] JFrog/Nexus registry credentials
-- [ ] AWS Bedrock access (IAM user or SSO)
+- [ ] Token Conductor gateway access (gateway URL and TCHelper binary from IT)
 
 ### Required Files
 
@@ -68,8 +68,9 @@ bash scripts/setup_work_configs.sh
 # 3. Install certificates
 bash scripts/install_zscaler_cert.sh
 
-# 4. Configure AWS
-aws configure sso --profile bedrock
+# 4. Configure Token Conductor (Claude Code AI gateway)
+# Install TCHelper, then set your gateway URL in ~/.claude/settings.json
+sed -i '' "s#https://YOUR_GATEWAY_HOST#https://your-real-gateway.example.com#g" ~/.claude/settings.json
 
 # 5. Verify
 bash verify.sh
@@ -184,9 +185,9 @@ Setup Continue IDE (.continue/config.yaml)? [Y/n]
 ```
 
 Creates `~/.continue/config.yaml` with:
-- AWS Bedrock model configuration
-- Claude 4.5 and 3.7 Sonnet models
-- AWS profile settings
+- Token Conductor gateway configuration (Anthropic-compatible endpoint)
+- Claude Opus 4.8 and Sonnet 5.5 models
+- `anthropic` provider settings (key minted by TCHelper)
 
 #### Claude Code Configuration
 ```
@@ -194,7 +195,8 @@ Setup Claude Code (.claude/settings.json)? [Y/n]
 ```
 
 Creates `~/.claude/settings.json` with:
-- AWS Bedrock environment variables
+- Token Conductor gateway environment variables (`ANTHROPIC_BASE_URL`)
+- `apiKeyHelper` pointing to the TCHelper binary
 - Model configuration
 - Certificate path
 
@@ -208,7 +210,7 @@ Creates `~/.aws/config` with:
 - Region settings
 - Output format
 
-**Note:** This only creates the config file. Credentials are configured separately (see Phase 5).
+**Note:** This only creates the config file for non-AI AWS CLI use. Credentials are configured separately with `aws configure sso`. AI model access no longer uses AWS — see Phase 5 for Token Conductor.
 
 #### Claude Code CLI
 ```
@@ -309,65 +311,57 @@ If the script can't find the installer:
 # Check version
 claude --version
 
-# Test connection (should connect to AWS Bedrock)
-claude
+# Test connection (mints a key via TCHelper and connects to Token Conductor)
+claude "What is 2+2?"
 ```
 
 ---
 
-## Phase 5: AWS Configuration
+## Phase 5: Token Conductor Configuration
 
-### Step 5.1: Configure AWS SSO (Recommended)
+Claude Code and Continue reach Claude models through the **Token Conductor**
+gateway, an Anthropic-compatible endpoint. No AWS Bedrock credentials are needed
+for AI access — authentication happens through a short-lived key minted by the
+TCHelper binary.
 
-```bash
-aws configure sso --profile bedrock
+### Step 5.1: Install TCHelper
+
+Install the TCHelper binary from your organization's distribution. The default
+location the templates expect is:
+
+```
+/Library/Application Support/TCHelper/tc-darwin-arm64
 ```
 
-**Prompts:**
-- SSO start URL: `https://your-org.awsapps.com/start` (get from IT)
-- SSO region: `us-gov-west-1` (or your region)
-- CLI default client region: `us-gov-west-1`
-- CLI default output format: `json`
-- CLI profile name: `bedrock`
-
-### Step 5.2: Alternative - Access Keys (Less Secure)
-
-If SSO is not available:
+`apiKeyHelper` runs this binary to mint a fresh API key for every session, so no
+long-lived key is stored on disk. Confirm it is executable and returns a token:
 
 ```bash
-aws configure --profile bedrock
+"/Library/Application Support/TCHelper/tc-darwin-arm64"
 ```
 
-**You'll need:**
-- AWS Access Key ID
-- AWS Secret Access Key
-- Default region: `us-gov-west-1`
-- Default output format: `json`
+### Step 5.2: Set the Gateway URL
 
-**Important:** Never commit credentials to git!
-
-### Step 5.3: Test AWS Connection
+Edit `~/.claude/settings.json` and replace the `YOUR_GATEWAY_HOST` placeholder
+with your Token Conductor hostname (get it from IT):
 
 ```bash
-# Set profile
-export AWS_PROFILE=bedrock
-
-# Test connection
-aws sts get-caller-identity
-
-# Test Bedrock access
-aws bedrock list-foundation-models --region us-gov-west-1
+sed -i '' "s#https://YOUR_GATEWAY_HOST#https://your-real-gateway.example.com#g" ~/.claude/settings.json
 ```
 
-### Step 5.4: Persist AWS Profile
+The template sets `ANTHROPIC_BASE_URL` to the gateway and enables
+`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`, so Claude Code can list the
+models the gateway offers. Run `/model` inside Claude Code to see them.
 
-Add to `~/.zshrc.local`:
+### Step 5.3: Verify the Connection
 
 ```bash
-# AWS Configuration
-export AWS_PROFILE=bedrock
-export AWS_REGION=us-gov-west-1
+claude --version
+claude "What is 2+2?"
 ```
+
+Claude Code mints a key via TCHelper, connects to the Token Conductor gateway,
+and responds.
 
 ---
 
@@ -454,12 +448,11 @@ bash ~/dotfiles/verify.sh
 #### Claude Code
 - [ ] `which claude` → `~/.local/bin/claude`
 - [ ] `claude --version` → Shows version
-- [ ] `claude` → Launches successfully
+- [ ] `claude "What is 2+2?"` → Responds via Token Conductor
 
-#### AWS
+#### AWS (optional — non-AI use only)
 - [ ] `aws --version` → Shows version
-- [ ] `echo $AWS_PROFILE` → `bedrock`
-- [ ] `aws sts get-caller-identity` → Shows your identity
+- [ ] `aws sts get-caller-identity` → Shows your identity (after `aws configure sso`)
 
 #### VS Code
 - [ ] `code --version` → Shows version
@@ -519,6 +512,26 @@ export HTTPS_PROXY=http://your-proxy:port
    claude
    ```
 
+### Issue: Claude Code Can't Authenticate (401 / no response)
+
+**Symptom:** `claude "What is 2+2?"` fails with an authentication error
+
+**Solution:**
+1. Confirm TCHelper is installed and returns a token:
+   ```bash
+   ls -la "/Library/Application Support/TCHelper/"
+   "/Library/Application Support/TCHelper/tc-darwin-arm64"
+   ```
+2. Confirm the gateway URL is set (no `YOUR_GATEWAY_HOST` placeholder left):
+   ```bash
+   python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json'))['env']['ANTHROPIC_BASE_URL'])"
+   ```
+3. Restart the shell and try again:
+   ```bash
+   exec zsh
+   claude "What is 2+2?"
+   ```
+
 ### Issue: AWS SSO Not Working
 
 **Symptom:** `aws configure sso` fails
@@ -528,7 +541,7 @@ export HTTPS_PROXY=http://your-proxy:port
 2. Verify SSO URL with IT
 3. Try access keys as fallback:
    ```bash
-   aws configure --profile bedrock
+   aws configure --profile work
    ```
 
 ### Issue: Maven Can't Download Dependencies
@@ -706,7 +719,7 @@ Templates are stored in `~/dotfiles/templates/`. To customize:
 Edit `~/.aws/config` to add more profiles:
 
 ```ini
-[profile bedrock]
+[profile govcloud]
 region = us-gov-west-1
 output = json
 
@@ -760,7 +773,8 @@ Only templates and documentation are committed.
 ### Support Channels
 
 - **Dotfiles Issues**: Open issue on GitHub repository
-- **AWS/Bedrock**: Contact your cloud team
+- **Token Conductor / Claude Code access**: Contact your AI platform team
+- **AWS**: Contact your cloud team
 - **Certificate Issues**: Contact IT security
 - **Registry Access**: Contact DevOps team
 
@@ -780,7 +794,7 @@ brew list
 code --list-extensions
 
 # Check environment variables
-env | grep -E "(AWS|NODE|CLAUDE)"
+env | grep -E "(AWS|NODE|CLAUDE|ANTHROPIC)"
 ```
 
 ---
@@ -795,7 +809,7 @@ env | grep -E "(AWS|NODE|CLAUDE)"
 | Work Configs | 2-3 min | Yes* |
 | Certificates | 1-2 min | No |
 | Claude Code | 1-2 min | Yes* |
-| AWS Config | 2-3 min | Yes* |
+| Token Conductor | 1-2 min | Yes* |
 | VS Code Extensions | 1-2 min | Yes* |
 | Verification | 2-3 min | Recommended |
 

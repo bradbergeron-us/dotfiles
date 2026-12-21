@@ -8,7 +8,7 @@ prompt for corporate Maven/Yarn/Bundle/Continue/Claude/AWS setup.
 This page focuses on the work-specific decisions — the profile, the work-configs
 prompt, secrets, and commit signing. For an annotated walkthrough of the generic
 steps, do the [Getting started](getting-started.md) tutorial first. For the
-exhaustive corporate reference (certificates, AWS Bedrock, VS Code extensions),
+exhaustive corporate reference (certificates, Token Conductor, VS Code extensions),
 see the [Complete Work Machine Setup Guide](../work-setup-complete.md).
 
 !!! note "Before you start"
@@ -182,7 +182,7 @@ secrets, verified commit signing, and an update loop tuned for pinned tooling.
 ## Where to next
 
 - [Complete Work Machine Setup Guide](../work-setup-complete.md) — certificates,
-  AWS Bedrock/SSO, registries, and VS Code extensions in depth.
+  Token Conductor, registries, and VS Code extensions in depth.
 - [Encrypted Secrets](../secrets.md) — the full sops + age workflow.
 - [Profiles reference](../profiles.md) — how the `work` profile gates each
   component.

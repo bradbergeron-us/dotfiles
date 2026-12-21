@@ -1,13 +1,20 @@
 # Continue IDE Configuration Template
 
-This template configures the Continue IDE extension to use AWS Bedrock models (Claude Sonnet).
+This template configures the Continue IDE extension to use **Token Conductor**, an
+Anthropic-compatible API gateway, for Claude models.
+
+> **Migrated from AWS Bedrock.** Earlier versions of this template used the
+> `bedrock` provider with an AWS profile and region. That path is no longer used —
+> Continue now talks to the Token Conductor gateway via the `anthropic` provider.
+> No AWS credentials, profile, or region are needed.
 
 ## Prerequisites
 
-- AWS account with Bedrock access
-- AWS CLI installed (`brew install awscli`)
 - Continue IDE extension for VS Code
-- AWS credentials configured (see [../aws/README.md](../aws/README.md))
+- **TCHelper** installed — the Token Conductor key helper binary
+  (`/Library/Application Support/TCHelper/tc-darwin-arm64` on Apple Silicon macOS)
+- Your organization's **Token Conductor gateway URL**
+- SSL certificate installed (only if behind a corporate proxy)
 
 ## Installation
 
@@ -25,47 +32,40 @@ Then edit `~/.continue/config.yaml` to customize for your environment.
 Replace these placeholders in `config.yaml`:
 
 ```yaml
-# Model ID or ARN - check AWS Bedrock console for available models
-model: us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0
+# Token Conductor gateway hostname
+apiBase: https://YOUR_GATEWAY_HOST
 
-# AWS region where Bedrock is enabled
-region: us-gov-west-1
-
-# AWS profile name from ~/.aws/config
-profile: bedrock
+# Model ID exposed by your gateway
+model: claude-opus-4-8
 ```
 
-#### Finding Your Model ID
+Each model entry uses the `anthropic` provider pointed at your gateway:
 
-**For AWS Commercial:**
+```yaml
+models:
+  - name: Token Conductor - Claude Opus 4.8
+    provider: anthropic
+    model: claude-opus-4-8
+    apiBase: https://YOUR_GATEWAY_HOST
+    apiKey: ${{ env.ANTHROPIC_API_KEY }}
+```
+
+Common model IDs your gateway may expose:
+- `claude-opus-4-8` (primary)
+- `claude-sonnet-5-5`
+- `claude-haiku-5-5`
+
+### 2. Export the API Key from TCHelper
+
+Unlike Claude Code's `apiKeyHelper`, Continue reads a static `apiKey` value, so
+export a fresh key into your shell before launching VS Code:
+
 ```bash
-aws bedrock list-foundation-models --region us-east-1 \
-  --query 'modelSummaries[?contains(modelId, `claude`)].modelId'
+export ANTHROPIC_API_KEY="$(/Library/Application\ Support/TCHelper/tc-darwin-arm64)"
 ```
 
-**For AWS GovCloud:**
-```bash
-aws bedrock list-foundation-models --region us-gov-west-1 \
-  --query 'modelSummaries[?contains(modelId, `claude`)].modelId' \
-  --profile your-govcloud-profile
-```
-
-Common model IDs:
-- Commercial: `anthropic.claude-3-5-sonnet-20241022-v2:0`
-- GovCloud: `us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0`
-
-### 2. Configure AWS Credentials
-
-See [../aws/README.md](../aws/README.md) for detailed AWS credential setup.
-
-Quick start:
-```bash
-# For SSO (recommended)
-aws configure sso --profile bedrock
-
-# Test access
-aws bedrock list-foundation-models --region us-gov-west-1 --profile bedrock
-```
+The config reads this via `apiKey: ${{ env.ANTHROPIC_API_KEY }}`. When the token
+expires, re-export it and reload the VS Code window.
 
 ### 3. Install SSL Certificate (if behind corporate proxy)
 
@@ -114,8 +114,9 @@ sudo security add-trusted-cert -d -r trustRoot \
 ### 4. Verify Setup
 
 ```bash
-# Check AWS credentials work
-aws bedrock list-foundation-models --region us-gov-west-1 --profile bedrock
+# Confirm TCHelper returns a token and the key is exported
+export ANTHROPIC_API_KEY="$(/Library/Application\ Support/TCHelper/tc-darwin-arm64)"
+echo "${ANTHROPIC_API_KEY:+key is set}"
 
 # Test Continue in VS Code
 # 1. Open VS Code
@@ -131,20 +132,18 @@ You can add more models to support different use cases:
 
 ```yaml
 models:
-  - name: Claude Opus (Powerful)
-    provider: bedrock
-    model: anthropic.claude-opus-4-20250514-v1:0
-    env:
-      region: us-east-1
-      profile: bedrock
+  - name: Token Conductor - Claude Sonnet 5.5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    apiBase: https://YOUR_GATEWAY_HOST
+    apiKey: ${{ env.ANTHROPIC_API_KEY }}
     roles: [chat, edit]
 
-  - name: Claude Haiku (Fast)
-    provider: bedrock
-    model: anthropic.claude-3-5-haiku-20241022-v1:0
-    env:
-      region: us-east-1
-      profile: bedrock
+  - name: Token Conductor - Claude Haiku 5.5 (Fast)
+    provider: anthropic
+    model: claude-haiku-5-5
+    apiBase: https://YOUR_GATEWAY_HOST
+    apiKey: ${{ env.ANTHROPIC_API_KEY }}
     roles: [chat]
     defaultCompletionOptions:
       temperature: 0.3
@@ -187,14 +186,14 @@ context:
 
 ### "Unable to invoke model" error
 
-**Cause**: Bedrock access not enabled for your AWS account/region
+**Cause**: The gateway URL is wrong, or `ANTHROPIC_API_KEY` is missing/expired.
 
 **Solution**:
-1. Go to AWS Bedrock console
-2. Navigate to "Model access" in the left sidebar
-3. Click "Manage model access"
-4. Enable access for Claude models
-5. Wait 1-2 minutes for access to be granted
+1. Confirm `apiBase` in `config.yaml` points to your Token Conductor gateway
+2. Re-export the key and reload the window:
+   ```bash
+   export ANTHROPIC_API_KEY="$(/Library/Application\ Support/TCHelper/tc-darwin-arm64)"
+   ```
 
 ### SSL Certificate errors
 
@@ -202,35 +201,29 @@ context:
 
 **Solution**: Install your organization's root certificate (see step 3 above)
 
-### "Invalid AWS credentials" error
+### Authentication / 401 errors
 
-**Cause**: AWS profile not configured or credentials expired
+**Cause**: TCHelper not returning a valid key, or the key wasn't exported into the
+shell that launched VS Code.
 
 **Solution**:
 ```bash
-# For SSO, re-login
-aws sso login --profile bedrock
+# Confirm TCHelper is installed and runs
+ls -la "/Library/Application Support/TCHelper/"
+"/Library/Application Support/TCHelper/tc-darwin-arm64"
 
-# For access keys, reconfigure
-aws configure --profile bedrock
+# Re-export the key, then relaunch VS Code from that shell
+export ANTHROPIC_API_KEY="$(/Library/Application\ Support/TCHelper/tc-darwin-arm64)"
 ```
 
 ### Models appear but don't respond
 
-**Cause**: Network/firewall blocking AWS Bedrock API calls
+**Cause**: Network/firewall blocking the gateway endpoint
 
 **Solution**:
 1. Check corporate proxy settings
-2. Verify `NO_PROXY` environment variable doesn't block AWS
-3. Test with `curl` to verify connectivity:
-   ```bash
-   aws bedrock-runtime invoke-model \
-     --model-id anthropic.claude-3-5-sonnet-20241022-v2:0 \
-     --body '{"anthropic_version":"bedrock-2023-05-31","messages":[{"role":"user","content":"Hello"}],"max_tokens":100}' \
-     --region us-east-1 \
-     --profile bedrock \
-     /dev/stdout
-   ```
+2. Verify `NO_PROXY` doesn't block your gateway host
+3. Confirm the gateway hostname resolves and is reachable from your network
 
 ### Continue extension not loading config
 
@@ -243,15 +236,15 @@ ls -la ~/.continue/config.yaml
 
 ## Security Notes
 
-- **NEVER** commit AWS credentials to this config file
-- Use AWS profiles (references to `~/.aws/credentials`)
-- Rotate AWS access keys regularly per your organization's policy
-- Use AWS SSO/IAM Identity Center when available (more secure than access keys)
-- Certificate files are safe to commit (public certificates only)
+- **NEVER** commit API keys. TCHelper mints short-lived keys at runtime; export
+  the key into your shell rather than storing it in the config file.
+- Keep your organization's real gateway hostname out of public repos — this
+  template uses the `YOUR_GATEWAY_HOST` placeholder for that reason.
+- `config.yaml` is safe to commit (it references the key via an env var only).
+- Certificate files are safe to commit (public certificates only).
 
 ## See Also
 
-- [AWS Bedrock Documentation](https://docs.aws.amazon.com/bedrock/)
+- [Claude Code Setup](../claude/README.md) — same gateway for the Claude Code CLI
 - [Continue Documentation](https://docs.continue.dev/)
-- [AWS CLI Configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)
-- [AWS SSO Configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
+- [AWS CLI Configuration](../aws/README.md) — for non-AI AWS CLI work

@@ -164,7 +164,7 @@ setup_claude() {
   if [[ -f "$DOTFILES_DIR/templates/claude/settings.json.template" ]]; then
     cp "$DOTFILES_DIR/templates/claude/settings.json.template" "$HOME/.claude/settings.json"
     success "Created ~/.claude/settings.json from template"
-    info "Review and configure AWS profile as needed"
+    info "Set your Token Conductor gateway URL (ANTHROPIC_BASE_URL) and install TCHelper (see templates/claude/README.md)"
   else
     error "Template not found: $DOTFILES_DIR/templates/claude/settings.json.template"
     return 1
@@ -359,7 +359,7 @@ main() {
   info "Next steps:"
   echo "  1. Review generated configuration files"
   echo "  2. Install certificates: bash $DOTFILES_DIR/scripts/install_zscaler_cert.sh"
-  echo "  3. Configure AWS credentials: aws configure sso --profile bedrock"
+  echo "  3. Set up Token Conductor for Claude Code: install TCHelper and set your gateway URL in ~/.claude/settings.json (see templates/claude/README.md)"
   echo "  4. If you skipped JFrog setup, authenticate with: jf login"
   echo "  5. Test your setup: bash $DOTFILES_DIR/verify.sh"
   echo ""
