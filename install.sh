@@ -126,6 +126,31 @@ else
   success "Already exists: global pre-commit hook"
 fi
 
+# Global commit-msg hook — strips attribution trailers (co-author, sign-off,
+# Claude/Anthropic) from every commit message in any repo.
+if [[ ! -f "$HOME/.config/git/hooks/commit-msg" ]]; then
+  cat > "$HOME/.config/git/hooks/commit-msg" << 'EOF'
+#!/usr/bin/env bash
+# commit-msg hook: strip attribution trailers from the commit message.
+# Removes Co-authored-by / Signed-off-by trailers and Claude/Anthropic
+# attribution footers, then tidies trailing blank lines.
+msg_file="$1"
+[ -f "$msg_file" ] || exit 0
+
+perl -0777 -i -pe '
+  s/^[ \t]*(?:co-authored-by|signed-off-by):.*(?:\r?\n|$)//gim;
+  s/^.*(?:generated with[^\n]*claude|claude\.(?:com|ai)\/|noreply\@anthropic\.com)[^\n]*(?:\r?\n|$)//gim;
+  s/\n{3,}/\n\n/g;
+  s/\s+\z/\n/;
+' "$msg_file"
+exit 0
+EOF
+  chmod +x "$HOME/.config/git/hooks/commit-msg"
+  success "Created global commit-msg hook"
+else
+  success "Already exists: global commit-msg hook"
+fi
+
 # VS Code settings
 VSCODE_DIR="$HOME/Library/Application Support/Code/User"
 if [[ -d "$VSCODE_DIR" ]]; then
