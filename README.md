@@ -340,7 +340,7 @@ See **[docs/GPG_SIGNING.md](docs/GPG_SIGNING.md)** for the full guide — GPG an
 
 ## Work Machine Setup
 
-For work laptops with corporate proxy, internal registries, and AWS Bedrock access:
+For work laptops with corporate proxy, internal registries, and Token Conductor AI gateway access:
 
 ### Quick Setup
 
@@ -357,8 +357,9 @@ bash ~/dotfiles/scripts/install_zscaler_cert.sh
 # 4. Install Claude Code CLI
 bash ~/dotfiles/scripts/install_claude_code.sh
 
-# 5. Configure AWS credentials
-aws configure sso --profile bedrock
+# 5. Install the Token Conductor key helper (TCHelper) from your org's distribution,
+#    then verify it mints a key
+"/Library/Application Support/TCHelper/tc-darwin-arm64"
 
 # 6. Install VS Code work extensions
 bash ~/dotfiles/scripts/install_vscode_work_extensions.sh
@@ -374,8 +375,8 @@ The work configuration setup creates templates for:
 - **Maven** (`~/.m2/settings.xml`) — Nexus mirror and repository profiles
 - **Yarn** (`~/.yarnrc`) — JFrog registry and auth settings
 - **Bundle** (`~/.bundle/config`) — JFrog registry for Ruby gems
-- **Continue IDE** (`~/.continue/config.yaml`) — AWS Bedrock models (Claude 4.5 & 3.7 Sonnet)
-- **Claude Code** (`~/.claude/settings.json`) — AWS Bedrock environment and certificate path
+- **Continue IDE** (`~/.continue/config.yaml`) — Token Conductor gateway via the `anthropic` provider (Claude Opus 4.8, Sonnet 5.5, Haiku 5.5)
+- **Claude Code** (`~/.claude/settings.json`) — Token Conductor gateway environment and certificate path
 - **AWS** (`~/.aws/config`) — Profile and region configuration
 - **Certificates** (`~/.continue/certs/`) — Zscaler root certificate for corporate proxy
 - **Claude CLI** (`~/.local/bin/claude`) — Claude Code command-line interface

@@ -12,19 +12,19 @@
 region = us-east-1
 output = json
 
-# AWS Bedrock profile for AI workloads
-# Use SSO for most secure setup: aws configure sso --profile bedrock
-[profile bedrock]
-region = us-gov-west-1
-output = json
-# For SSO (recommended):
-# sso_start_url = https://your-org.awsapps.com/start
-# sso_region = us-gov-west-1
-# sso_account_id = 123456789012
-# sso_role_name = BedrockUserRole
+# NOTE: AI model access no longer uses AWS Bedrock.
+# Claude Code and Continue now authenticate through the Token Conductor gateway
+# (see ../claude/README.md and ../continue/README.md). The old `bedrock` profile
+# is no longer required for AI workloads and has been removed. Add a generic SSO
+# profile below only if you still need AWS CLI access for other work.
 #
-# For access keys (less secure):
-# No config needed here, put in ~/.aws/credentials instead
+# [profile work-sso]
+# region = us-east-1
+# output = json
+# sso_start_url = https://your-org.awsapps.com/start
+# sso_region = us-east-1
+# sso_account_id = 123456789012
+# sso_role_name = YourRoleName
 
 # Work AWS account
 [profile work]

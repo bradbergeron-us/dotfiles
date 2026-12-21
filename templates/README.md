@@ -7,9 +7,14 @@ This directory contains templates for work-specific configurations that can't be
 Templates provide a starting point for configuring:
 - Maven (Java build tool) with corporate Nexus/Artifactory
 - Yarn (Node.js package manager) with corporate npm registries
-- AWS CLI for Bedrock (AI model access)
-- Continue IDE for VS Code with AWS Bedrock
-- Claude Code CLI with AWS Bedrock
+- AWS CLI for general (non-AI) AWS work
+- Continue IDE for VS Code with the Token Conductor gateway
+- Claude Code CLI with the Token Conductor gateway
+
+> **AI model access migrated from AWS Bedrock to Token Conductor**, an
+> Anthropic-compatible API gateway. Claude Code and Continue now authenticate via
+> the TCHelper key helper and the gateway URL — no AWS Bedrock profile is needed.
+> See [Claude Code Setup](claude/README.md) for details.
 
 ## Quick Start
 
@@ -41,21 +46,21 @@ cp ~/dotfiles/templates/yarnrc.template ~/.yarnrc
 ```bash
 mkdir -p ~/.aws
 cp ~/dotfiles/templates/aws/config.template ~/.aws/config
-aws configure sso --profile bedrock
+aws configure sso --profile work-sso
 ```
 
 #### Continue IDE
 ```bash
 mkdir -p ~/.continue
 cp ~/dotfiles/templates/continue/config.yaml.template ~/.continue/config.yaml
-# Edit ~/.continue/config.yaml with your AWS profile and model IDs
+# Edit ~/.continue/config.yaml with your Token Conductor gateway URL and model IDs
 ```
 
 #### Claude Code CLI
 ```bash
 mkdir -p ~/.claude
 cp ~/dotfiles/templates/claude/settings.json.template ~/.claude/settings.json
-# Edit ~/.claude/settings.json with your username and AWS settings
+# Edit ~/.claude/settings.json with your Token Conductor gateway URL and TCHelper path
 ```
 
 ## Template Structure
@@ -100,17 +105,26 @@ Replace these with actual values after copying to your home directory.
 
 ## Credential Management
 
+### AI Model Access (Token Conductor)
+
+Claude Code and Continue authenticate through the Token Conductor gateway using
+the **TCHelper** key helper, which mints a short-lived API key per session. No
+long-lived credentials are stored. See [Claude Code Setup](claude/README.md) and
+[Continue IDE Setup](continue/README.md) for details.
+
 ### AWS Credentials
+
+For general (non-AI) AWS CLI work:
 
 **Recommended**: Use AWS SSO
 ```bash
-aws configure sso --profile bedrock
-aws sso login --profile bedrock
+aws configure sso --profile work-sso
+aws sso login --profile work-sso
 ```
 
 **Alternative**: Use access keys (less secure)
 ```bash
-aws configure --profile bedrock
+aws configure --profile work
 # Credentials stored in ~/.aws/credentials (NOT tracked by dotfiles)
 ```
 
@@ -156,9 +170,11 @@ npm config set //registry.your-org.com/:_authToken "YOUR-TOKEN"
    bash ~/dotfiles/scripts/setup_work_configs.sh
    ```
 
-3. Configure AWS credentials:
+3. Configure AI model access (Token Conductor):
    ```bash
-   aws configure sso --profile bedrock
+   # Install TCHelper and set your gateway URL in ~/.claude/settings.json
+   # (see templates/claude/README.md)
+   claude "Hello world"
    ```
 
 4. Install certificates (if behind corporate proxy):
@@ -170,7 +186,6 @@ npm config set //registry.your-org.com/:_authToken "YOUR-TOKEN"
    ```bash
    mvn help:effective-settings
    yarn config list
-   aws sts get-caller-identity --profile bedrock
    claude "Hello world"
    ```
 

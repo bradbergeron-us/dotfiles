@@ -16,7 +16,7 @@ function _is_claude_session() {
 
   # Fast checks first (environment variables - nearly free)
   if [[ -n "$CLAUDE_CODE_ENTRYPOINT" ]] || [[ -n "$CLAUDE_CODE_SESSION_ID" ]] || \
-     [[ -n "$CLAUDE_CODE_USE_BEDROCK" ]] || [[ -n "$ANTHROPIC_MODEL" ]] || \
+     [[ -n "$ANTHROPIC_MODEL" ]] || \
      [[ "$TERM_PROGRAM" == *"claude"* ]]; then
     __DOTFILES_CLAUDE_SESSION_CACHED=0
     return 0

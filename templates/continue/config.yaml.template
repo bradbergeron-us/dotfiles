@@ -1,22 +1,27 @@
 ---
-# Continue IDE Configuration Template for AWS Bedrock
+# Continue IDE Configuration Template for Token Conductor
 # Copy to ~/.continue/config.yaml and customize for your environment
 # See README.md for detailed setup instructions
+#
+# Migrated from AWS Bedrock: Continue now talks to the Token Conductor gateway
+# (an Anthropic-compatible endpoint) instead of the `bedrock` provider. No AWS
+# profile or region is required.
 
-name: AWS Bedrock Configuration
+name: Token Conductor Configuration
 version: 0.0.1
 schema: v1
 
 models:
-  - name: AWS Bedrock - Claude 4.5 Sonnet
-    provider: bedrock
-    # Replace with your model ARN or ID
-    model: us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0
-    env:
-      # Replace with your AWS region
-      region: us-gov-west-1
-      # Replace with your AWS profile name (from ~/.aws/config)
-      profile: bedrock
+  - name: Token Conductor - Claude Opus 4.8
+    provider: anthropic
+    model: claude-opus-4-8
+    # Your Token Conductor gateway hostname
+    apiBase: https://YOUR_GATEWAY_HOST
+    # Key minted by TCHelper. Export it in your shell before launching VS Code:
+    #   export ANTHROPIC_API_KEY="$(/Library/Application\ Support/TCHelper/tc-darwin-arm64)"
+    # Unlike Claude Code's apiKeyHelper, Continue reads a static value here, so
+    # re-export and reload the window when the token expires.
+    apiKey: ${{ env.ANTHROPIC_API_KEY }}
     roles:
       - chat
       - edit
@@ -26,15 +31,11 @@ models:
       temperature: 0.5
       maxTokens: 8192
 
-  - name: AWS Bedrock - Claude 3.7 Sonnet
-    provider: bedrock
-    # Replace with your model ARN or ID
-    model: arn:aws-us-gov:bedrock:us-gov-west-1::foundation-model/anthropic.claude-3-7-sonnet-20250219-v1:0
-    env:
-      # Replace with your AWS region
-      region: us-gov-west-1
-      # Replace with your AWS profile name
-      profile: bedrock
+  - name: Token Conductor - Claude Sonnet 5.5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    apiBase: https://YOUR_GATEWAY_HOST
+    apiKey: ${{ env.ANTHROPIC_API_KEY }}
     roles:
       - chat
       - edit

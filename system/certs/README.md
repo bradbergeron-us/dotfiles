@@ -74,8 +74,8 @@ But be absolutely certain it's a public certificate with no embedded private key
 
 ## Tools That Use These Certificates
 
-- **Claude Code** - AI coding assistant via AWS Bedrock
-- **Continue IDE** - VS Code AI extension via AWS Bedrock
+- **Claude Code** - AI coding assistant via the Token Conductor gateway
+- **Continue IDE** - VS Code AI extension via the Token Conductor gateway
 - **npm/yarn** - Node.js package managers
 - **curl** - Command-line HTTP client
 - **Python requests** - Via `REQUESTS_CA_BUNDLE` or `CURL_CA_BUNDLE`
