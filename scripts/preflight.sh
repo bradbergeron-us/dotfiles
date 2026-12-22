@@ -196,6 +196,18 @@ _important_files=(".zshrc" ".zprofile" ".gitconfig" ".tmux.conf")
 
 for _file in "${_important_files[@]}"; do
   if [[ -f "$HOME/$_file" ]] && [[ ! -L "$HOME/$_file" ]]; then
+    # ~/.gitconfig is *meant* to be a real file: install.sh keeps it a thin
+    # [include] of the repo's home/gitconfig (not a symlink) so that local and
+    # tool-written settings land here instead of the tracked file. If it already
+    # includes our gitconfig, install.sh detects that and leaves it untouched —
+    # so it is not a conflict and must not be reported as one.
+    if [[ "$_file" == ".gitconfig" ]]; then
+      _pf_dotfiles_dir=$(cd "$(dirname "$0")/.." && pwd)
+      if grep -qF "path = $_pf_dotfiles_dir/home/gitconfig" "$HOME/.gitconfig" 2>/dev/null; then
+        success ".gitconfig is already a thin include of dotfiles (kept as-is)"
+        continue
+      fi
+    fi
     warn "Existing $_file found (will be backed up during bootstrap)"
     (( _existing_count++ ))
   fi
