@@ -8,12 +8,17 @@
 	email = bergeron.bradley@gmail.com
 
 [credential]
-	# git-credential-manager handles GitHub.com, GitHub Enterprise, Bitbucket, Azure DevOps
-	# Uses macOS Keychain under the hood — fully compatible with osxkeychain
-	# Note: git prepends 'git-credential-' to the helper name, so 'manager' → git-credential-manager
-	helper = manager
-	helper = 
-	helper = /usr/local/share/gcm-core/git-credential-manager
+	# Default helper: macOS Keychain (git-credential-osxkeychain ships with git,
+	# no extra install, Intel/Apple-Silicon agnostic). Handles any host — GitHub,
+	# Bitbucket (AFS), GitHub Enterprise — by caching whatever credential is provided.
+	helper = osxkeychain
+
+# GitHub.com: source credentials from the authenticated gh CLI (OAuth), same
+# pattern as the va.ghe.com entry. Reset first so gh is the sole helper here.
+# Requires `gh auth login`; `gh` must be on PATH.
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
 
 [core]
 	pager = delta
