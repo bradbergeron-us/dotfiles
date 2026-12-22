@@ -317,13 +317,16 @@ elif command -v mise &>/dev/null; then
   if [[ ${#runtimes[@]} -eq 0 ]]; then
     warn "No runtimes declared in config/mise.toml — skipping mise setup"
   else
-    # Check what's already installed
-    _installed=$(mise list 2>/dev/null || echo "")
     declare -a to_install=()
 
-    # Check which runtimes need installation
+    # Check which runtimes need installation. `mise where <tool>@<version>`
+    # exits 0 only when that version is actually installed — and it resolves a
+    # partial version (go@1.24 → the installed 1.24.13). This is why we don't
+    # grep `mise list`: its columnar output ("go  1.24.13  …") never contains
+    # the "tool@version" string, so the old grep always missed and re-queued
+    # every runtime for install on every run.
     for runtime in "${runtimes[@]}"; do
-      if echo "$_installed" | grep -q "$runtime"; then
+      if mise where "$runtime" &>/dev/null; then
         success "$runtime already installed"
       else
         to_install+=("$runtime")

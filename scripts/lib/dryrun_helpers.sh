@@ -154,12 +154,13 @@ check_mise_runtimes() {
     return
   fi
 
-  local installed
-  installed=$(mise list 2>/dev/null || echo "")
   local -a missing=()
 
+  # `mise where <tool>@<version>` exits 0 only when installed (resolving
+  # partial versions like go@1.24). Avoids grepping `mise list`, whose columnar
+  # output never contains the "tool@version" string the old check searched for.
   for runtime in "${runtimes[@]}"; do
-    if echo "$installed" | grep -q "$runtime"; then
+    if mise where "$runtime" &>/dev/null; then
       success "$runtime already installed — skip"
     else
       missing+=("$runtime")
