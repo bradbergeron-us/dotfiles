@@ -12,7 +12,7 @@
 #   8. Brewfile drift         (warnings — exit 0)
 #   9. git config include     (warnings — exit 0)
 #
-# Usage:   bash ~/dotfiles/verify.sh
+# Usage:   bash verify.sh   (or: dotfiles verify)
 # Called by update.sh automatically after each update cycle.
 
 set -euo pipefail
@@ -37,7 +37,7 @@ Full, read-only environment health check. Reports:
   9. Git config include   ~/.gitconfig thin include present  (warnings)
 
 This command takes no options. Exit status: 1 if any errors, otherwise 0.
-Run via: dotfiles verify   (or: bash ~/dotfiles/verify.sh)
+Run via: dotfiles verify   (or: bash verify.sh)
 USAGE
       exit 0
       ;;
@@ -91,7 +91,7 @@ else
   for broken in "${SYMLINK_BROKEN_LIST[@]}"; do
     warn "$broken"
   done
-  warn "$SYMLINK_BROKEN_COUNT broken — fix with: zsh ~/dotfiles/install.sh"
+  warn "$SYMLINK_BROKEN_COUNT broken — fix with: zsh ${DOTFILES_DIR/$HOME/\~}/install.sh"
   ERRORS=$(( ERRORS + SYMLINK_BROKEN_COUNT ))
 fi
 
@@ -105,7 +105,7 @@ else
   for tool in "${TOOLS_MISSING_LIST[@]}"; do
     warn "missing: $tool"
   done
-  warn "$TOOLS_MISSING_COUNT tool(s) missing — run: bash ~/dotfiles/bootstrap.sh"
+  warn "$TOOLS_MISSING_COUNT tool(s) missing — run: bash ${DOTFILES_DIR/$HOME/\~}/bootstrap.sh"
   WARNINGS=$(( WARNINGS + TOOLS_MISSING_COUNT ))
 fi
 
