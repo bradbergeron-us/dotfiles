@@ -44,9 +44,6 @@
 	format = openpgp
 	program = /opt/homebrew/bin/gpg
 
-[gpg "ssh"]
-	allowedSignersFile = ~/.config/git/allowed_signers
-
 [commit]
 	gpgsign = false
 
