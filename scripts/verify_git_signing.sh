@@ -12,6 +12,10 @@ NC='\033[0m' # No Color
 # Track overall status
 ALL_PASSED=true
 
+# Resolve the repo root from this script's location so paths work regardless of
+# where the dotfiles live (e.g. ~/Code/personal/dotfiles rather than ~/dotfiles).
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 echo "🔍 Verifying git signing configuration..."
 echo ""
 
@@ -80,23 +84,23 @@ for org in work1 work2; do
     else
         echo -e "${RED}❌ FAIL${NC} ${org} configuration"
         echo "  ${org_config} not found"
-        echo "  Run: cp ~/dotfiles/templates/config/git/work.gitconfig.template ${org_config}"
+        echo "  Run: cp $DOTFILES_DIR/templates/config/git/work.gitconfig.template ${org_config}"
         echo ""
         ALL_PASSED=false
     fi
 done
 
 # Test personal repository (dotfiles)
-if [[ -d ~/dotfiles ]]; then
-    PERSONAL_EMAIL=$(grep "email = " ~/dotfiles/gitconfig | head -1 | awk '{print $3}')
+if [[ -d "$DOTFILES_DIR" ]]; then
+    PERSONAL_EMAIL=$(grep "email = " "$DOTFILES_DIR/home/gitconfig" | head -1 | awk '{print $3}')
     # Check if dotfiles has local signing key configured
-    cd ~/dotfiles
+    cd "$DOTFILES_DIR"
     DOTFILES_KEY=$(git config --local user.signingkey 2>/dev/null || echo "NONE")
     DOTFILES_SIGN=$(git config --local commit.gpgsign 2>/dev/null || git config commit.gpgsign)
 
-    test_repo ~/dotfiles "$PERSONAL_EMAIL" "$DOTFILES_KEY" "$DOTFILES_SIGN" "Personal (dotfiles)"
+    test_repo "$DOTFILES_DIR" "$PERSONAL_EMAIL" "$DOTFILES_KEY" "$DOTFILES_SIGN" "Personal (dotfiles)"
 else
-    echo -e "${YELLOW}⚠️  Skipping personal repos: ~/dotfiles/ not found${NC}"
+    echo -e "${YELLOW}⚠️  Skipping personal repos: $DOTFILES_DIR not found${NC}"
     echo ""
 fi
 

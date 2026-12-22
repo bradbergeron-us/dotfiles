@@ -529,7 +529,7 @@ else
       bash "$DOTFILES_DIR/scripts/setup_work_configs.sh"
       success "Work configurations installed"
     else
-      info "Skipped. Run manually: bash ~/dotfiles/scripts/setup_work_configs.sh"
+      info "Skipped. Run manually: bash ${DOTFILES_DIR/$HOME/\~}/scripts/setup_work_configs.sh"
     fi
   else
     info "No work-specific configuration script found"
@@ -562,7 +562,7 @@ else
       success "macOS defaults applied — Finder and Dock restarted automatically"
       warn "Key repeat and trackpad changes take full effect after logout"
     else
-      info "Skipped. Run manually any time: bash ~/dotfiles/scripts/macos.sh"
+      info "Skipped. Run manually any time: bash ${DOTFILES_DIR/$HOME/\~}/scripts/macos.sh"
     fi
   fi
 fi
@@ -582,6 +582,6 @@ else
   printf "  ${BOLD}Next steps${RESET}\n"
   printf "  1. Edit ${CYAN}~/.zshrc.local${RESET} with machine-specific config\n"
   printf "  2. Open a new terminal  (or: ${CYAN}source ~/.zshrc${RESET})\n"
-  printf "  3. Keep everything current: ${CYAN}bash ~/dotfiles/update.sh${RESET}\n"
+  printf "  3. Keep everything current: ${CYAN}bash ${DOTFILES_DIR/$HOME/\~}/update.sh${RESET}\n"
   echo ""
 fi
