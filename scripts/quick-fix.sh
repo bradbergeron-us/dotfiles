@@ -3,23 +3,27 @@
 
 set +e  # Don't exit on errors
 
+# Resolve the repo root from this script's location so the script works
+# regardless of where the dotfiles live (e.g. ~/Code/personal/dotfiles).
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 echo "🔧 Quick Fix - Getting your dotfiles working"
 echo "=============================================="
 echo ""
 
 # 0. Verify Claude Code won't be broken
-if [[ -f ~/.local/bin/claude ]] && ! grep -q '\.local/bin' ~/dotfiles/home/zshrc; then
+if [[ -f ~/.local/bin/claude ]] && ! grep -q '\.local/bin' "$DOTFILES_DIR/home/zshrc"; then
   echo "⚠️  WARNING: Claude Code detected but zshrc missing ~/.local/bin in PATH"
   echo "   Adding safety PATH entry to preserve Claude Code access..."
   # This shouldn't happen with the updated zshrc, but just in case
-  echo "" >> ~/dotfiles/home/zshrc
-  echo "# Claude Code safety fallback" >> ~/dotfiles/home/zshrc
-  echo '[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"' >> ~/dotfiles/home/zshrc
+  echo "" >> "$DOTFILES_DIR/home/zshrc"
+  echo "# Claude Code safety fallback" >> "$DOTFILES_DIR/home/zshrc"
+  echo '[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"' >> "$DOTFILES_DIR/home/zshrc"
 fi
 
 # 1. Symlink dotfiles (the most critical part)
 echo "Step 1: Symlinking dotfiles..."
-cd ~/dotfiles || exit 1
+cd "$DOTFILES_DIR" || exit 1
 zsh install.sh
 echo "✓ Dotfiles symlinked"
 echo ""
@@ -27,7 +31,7 @@ echo ""
 # 2. Create local config if missing
 if [[ ! -f ~/.zshrc.local ]]; then
   echo "Step 2: Creating ~/.zshrc.local..."
-  cp ~/dotfiles/home/examples/zshrc.local.example ~/.zshrc.local
+  cp "$DOTFILES_DIR/home/examples/zshrc.local.example" ~/.zshrc.local
   echo "✓ Created ~/.zshrc.local"
 else
   echo "Step 2: ~/.zshrc.local already exists"

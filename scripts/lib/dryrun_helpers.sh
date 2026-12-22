@@ -331,6 +331,6 @@ show_dry_run_summary() {
 
   echo ""
   echo "  ─────────────────────────────────────────────────"
-  info "To actually run bootstrap: bash ~/dotfiles/bootstrap.sh"
+  info "To actually run bootstrap: bash ${DOTFILES_DIR/$HOME/\~}/bootstrap.sh"
   echo ""
 }
