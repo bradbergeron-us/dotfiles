@@ -122,7 +122,7 @@ EOF
   local map="$BATS_TEST_TMPDIR/symlinks_tagged.map"
   cat > "$map" << 'EOF'
 home/zshrc     .zshrc
-home/hyper.js  .hyper.js   gui
+config/ghostty/config  .config/ghostty/config   gui
 EOF
   load_symlink_map "$map" minimal
   [ "${#DOTFILES_SYMLINKS[@]}" -eq 1 ]
@@ -133,7 +133,7 @@ EOF
   local map="$BATS_TEST_TMPDIR/symlinks_tagged.map"
   cat > "$map" << 'EOF'
 home/zshrc     .zshrc
-home/hyper.js  .hyper.js   gui
+config/ghostty/config  .config/ghostty/config   gui
 EOF
   load_symlink_map "$map" personal
   [ "${#DOTFILES_SYMLINKS[@]}" -eq 2 ]
@@ -143,7 +143,7 @@ EOF
   local map="$BATS_TEST_TMPDIR/symlinks_tagged.map"
   cat > "$map" << 'EOF'
 home/zshrc     .zshrc
-home/hyper.js  .hyper.js   gui
+config/ghostty/config  .config/ghostty/config   gui
 EOF
   load_symlink_map "$map"
   [ "${#DOTFILES_SYMLINKS[@]}" -eq 2 ]

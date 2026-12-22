@@ -45,7 +45,7 @@ The comprehensive "Monday morning" script that syncs everything.
 3. **Interactive branch selection** - prompts to run server on a different branch
 4. Validates Node.js and Yarn versions
 5. **Installs/updates dependencies** via jfrog proxy
-6. Starts the dev server with default applications in a new Hyper tab
+6. Starts the dev server with default applications in a new terminal tab
 
 **Time**: 3-5 minutes
 

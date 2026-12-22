@@ -45,7 +45,7 @@ home/zshrc               .zshrc
 home/zprofile            .zprofile
 home/gitconfig           .gitconfig
 home/tmux.conf           .tmux.conf
-home/hyper.js            .hyper.js
+config/ghostty/config    .config/ghostty/config
 home/gitignore_global    .gitignore_global
 home/gemrc               .gemrc
 home/irbrc               .irbrc

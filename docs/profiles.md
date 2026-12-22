@@ -129,7 +129,7 @@ comma-separated list of profile tags interpreted by `profile_includes`:
 
 - omit the column (or leave it blank) — link on every profile;
 - `gui` — link on `personal`/`work`, skip on `minimal`/`server`
-  (e.g. `home/hyper.js`, `config/ghostty/config`);
+  (e.g. `config/ghostty/config`);
 - `work` — link on `work` only;
 - a profile name — link on that profile only.
 

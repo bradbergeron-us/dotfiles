@@ -33,7 +33,7 @@ This script will:
 3. Install dependencies via jfrog proxy using `yarn install-safe`
 4. Optionally fetch latest Drupal content cache from S3
 5. Start the watch server (builds and serves content, watches for changes)
-6. Open a new Hyper tab with the watch server running
+6. Open a new terminal tab with the watch server running
 
 ### Manual Startup
 

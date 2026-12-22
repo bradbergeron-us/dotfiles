@@ -38,7 +38,7 @@ run_install() {
   [ -L "$TEST_HOME/.zshrc" ]
   [[ "$(readlink "$TEST_HOME/.zshrc")" == *"/home/zshrc" ]]
   # … and a gui-tagged record (gui applies to personal).
-  [ -L "$TEST_HOME/.hyper.js" ]
+  [ -L "$TEST_HOME/.config/ghostty/config" ]
 }
 
 @test "install.sh: ~/.gitconfig is a real thin include, not a symlink" {
@@ -82,6 +82,5 @@ run_install() {
   run_install minimal
   [ "$status" -eq 0 ]
   [ -L "$TEST_HOME/.zshrc" ]                        # core link still created
-  [ ! -e "$TEST_HOME/.hyper.js" ]                   # gui-tagged → skipped
   [ ! -e "$TEST_HOME/.config/ghostty/config" ]      # gui-tagged → skipped
 }

@@ -2,7 +2,7 @@
 
 [Ghostty](https://ghostty.org) is the preferred terminal for these dotfiles: it
 is fast (GPU-accelerated), native on macOS, and configured with zero required
-options. [Hyper](https://hyper.is) is kept as a fallback during the transition.
+options.
 
 ## Why Ghostty
 
@@ -54,10 +54,3 @@ printf 'font-size = 16\n' > ~/.config/ghostty/ghostty.local
 ```
 
 This keeps machine-specific preferences out of the tracked `config/ghostty/config`.
-
-## Hyper fallback
-
-Hyper remains available so you always have a working terminal. Its config is
-tracked at `home/hyper.js` → `~/.hyper.js` (also `gui`-tagged) and uses the same
-Tokyo Night theme and JetBrains Mono font. Nothing here removes or replaces
-Hyper; Ghostty is simply the default going forward.
