@@ -52,7 +52,6 @@ MANAGED_LINKS=(
   "$HOME/.zprofile"
   "$HOME/.gitconfig"
   "$HOME/.tmux.conf"
-  "$HOME/.hyper.js"
   "$HOME/.gitignore_global"
   "$HOME/.gemrc"
   "$HOME/.irbrc"

@@ -41,7 +41,7 @@ The third column gates which [profiles](../profiles.md) get the link, via `profi
 - **a profile name** (`personal`, `minimal`, …) — that profile only.
 
 ```text
-home/hyper.js          .hyper.js              gui
+config/ghostty/config  .config/ghostty/config  gui
 ```
 
 ## 3. Create the symlink

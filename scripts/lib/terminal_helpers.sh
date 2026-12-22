@@ -27,14 +27,13 @@ get_terminal_emulator() {
   echo "Please select your terminal emulator:"
   echo ""
   echo "  1) Ghostty (Recommended)"
-  echo "  2) Hyper"
-  echo "  3) macOS Terminal (Terminal.app)"
-  echo "  4) iTerm2"
+  echo "  2) macOS Terminal (Terminal.app)"
+  echo "  3) iTerm2"
   echo ""
   echo "Your choice will be saved for future use."
   echo "(Run 'reset_terminal_preference' to change later)"
   echo ""
-  read -r -p "Enter choice [1-4] (default: 1): " TERMINAL_CHOICE
+  read -r -p "Enter choice [1-3] (default: 1): " TERMINAL_CHOICE
   echo ""
 
   case $TERMINAL_CHOICE in
@@ -42,12 +41,9 @@ get_terminal_emulator() {
       TERMINAL="Ghostty"
       ;;
     2)
-      TERMINAL="Hyper"
-      ;;
-    3)
       TERMINAL="Terminal"
       ;;
-    4)
+    3)
       TERMINAL="iTerm"
       ;;
     *)
@@ -91,23 +87,6 @@ open_terminal_tab() {
       osascript <<EOF
 set the clipboard to "$COMMAND"
 tell application "Ghostty"
-    activate
-    delay 0.3
-    tell application "System Events"
-        keystroke "t" using {command down}
-        delay 0.5
-        keystroke "v" using {command down}
-        delay 0.2
-        keystroke return
-    end tell
-end tell
-EOF
-      ;;
-    Hyper)
-      # Use clipboard to avoid keystroke issues with long commands
-      osascript <<EOF
-set the clipboard to "$COMMAND"
-tell application "Hyper"
     activate
     delay 0.3
     tell application "System Events"

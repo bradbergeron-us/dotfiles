@@ -66,7 +66,7 @@ Read-only aggregate health check (makes no changes). Runs:
   1. Repository status   status.sh --exit-code (repo git state + last update)
   2. Verification        verify.sh (symlinks, tools, runtimes, git health, ...)
   3. Shell configuration zsh -n on home/zshrc + home/zsh/*.zsh modules
-  4. Terminal config     Ghostty +validate-config (or presence check); Hyper note
+  4. Terminal config     Ghostty +validate-config (or presence check)
 
 Takes no options. Exit status: non-zero if any check fails, otherwise 0.
 USAGE
@@ -124,7 +124,7 @@ USAGE
     info "zsh not found — skipping shell syntax check"
   fi
 
-  # [4/4] Terminal configuration — Ghostty preferred, Hyper fallback
+  # [4/4] Terminal configuration — Ghostty
   step "🖥️   Terminal configuration"
   local ghostty_cfg="$ROOT_DIR/config/ghostty/config"
   if [[ ! -f "$ghostty_cfg" ]]; then
@@ -140,7 +140,6 @@ USAGE
   else
     success "Ghostty config present (install ghostty to validate automatically)"
   fi
-  [[ -f "$ROOT_DIR/home/hyper.js" ]] && info "Hyper fallback config present (home/hyper.js)"
 
   echo ""
   echo "  ─────────────────────────────────────────────────"

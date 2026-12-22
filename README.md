@@ -189,7 +189,6 @@ Stored at `~/.config/dotfiles/profile`; precedence is `--profile` flag > `DOTFIL
 | `home/gitignore_global` | `~/.gitignore_global` | Global ignores — macOS, editors, Java, Go |
 | `home/tmux.conf` | `~/.tmux.conf` | tmux — `C-a` prefix, vim keys, TPM plugins |
 | `config/ghostty/config` | `~/.config/ghostty/config` | **Ghostty (preferred terminal)** — Tokyo Night, JetBrains Mono Nerd Font ([setup](docs/ghostty.md)) |
-| `home/hyper.js` | `~/.hyper.js` | Hyper _(fallback terminal)_ — Tokyo Night theme, JetBrains Mono |
 | `config/starship.toml` | `~/.config/starship.toml` | Starship prompt config |
 | `config/mise.toml` | `~/.config/mise/config.toml` | Global runtime versions (Ruby, Node, Java, Python, Go) |
 | `config/direnvrc` | `~/.config/direnv/direnvrc` | Shared `layout python` / `layout node` helpers |
@@ -279,7 +278,6 @@ Quick reference — [full descriptions, rationale, and usage in docs/tools.md](d
 | App | What it does |
 |-----|-------------|
 | [Ghostty](https://ghostty.org) | Preferred terminal — GPU-accelerated, native macOS; Tokyo Night + JetBrains Mono Nerd Font (`config/ghostty/config`) |
-| [Hyper](https://hyper.is) | Fallback terminal — kept installed during the Ghostty transition (`home/hyper.js`) |
 | [Raycast](https://raycast.com) | Launcher, clipboard history, window management — replaces Spotlight |
 | [Insomnia](https://insomnia.rest) | GUI REST/GraphQL client — API design, collections, team sharing |
 | [VS Code](https://code.visualstudio.com) | Editor — settings and extensions tracked in `vscode/` |
@@ -448,7 +446,7 @@ The full documentation site is published at **<https://bradbergeron-us.github.io
 | [Usage & Lifecycle](docs/usage.md) | Day-to-day lifecycle — bootstrap, dry-run, update, verify, status, and scheduling |
 | [dotfiles CLI](docs/cli.md) | The unified `dotfiles` command — subcommands, delegation, and `doctor` |
 | [Zsh Configuration](docs/zsh.md) | Modular zsh layout — `home/zsh/` modules, loading, local overrides, validation |
-| [Ghostty](docs/ghostty.md) | Preferred terminal — install, validation, Hyper fallback, local overrides |
+| [Ghostty](docs/ghostty.md) | Preferred terminal — install, validation, local overrides |
 | [Work Machine](docs/work-machine.md) | Additional work topics — Brewfile.work, zshrc.local, direnv, NVM migration |
 | [Complete Work Setup Guide](docs/work-setup-complete.md) | **End-to-end work machine setup** — from fresh macOS to production-ready |
 | [Claude Code SSL Fix](docs/claude-code-ssl-fix.md) | Resolving Claude Code SSL/certificate issues behind a corporate proxy |

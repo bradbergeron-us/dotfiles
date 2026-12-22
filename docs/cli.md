@@ -56,7 +56,7 @@ safe to use in scripts and CI. The flow is:
 3. **Shell configuration** — `zsh -n` on `home/zshrc` and every `home/zsh/*.zsh` module.
 4. **Terminal configuration** — validates `config/ghostty/config` with
    `ghostty +validate-config` when Ghostty is installed (otherwise confirms the
-   config is present); notes the Hyper fallback.
+   config is present).
 
 ```bash
 dotfiles doctor

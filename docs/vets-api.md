@@ -58,7 +58,7 @@ The comprehensive daily startup script that syncs everything.
 9. **Configures Gemfile and Bundler to use jfrog proxy** (replaces rubygems.org, sets mirror)
 10. **Optionally installs/updates bundle dependencies** (only prompts if gems are out of date)
 11. **Returns to original branch** - switches back to the branch you started on
-12. Starts the Rails server with foreman in a new Hyper tab
+12. Starts the Rails server with foreman in a new terminal tab
 
 **Time**: 2-4 minutes
 
@@ -126,7 +126,7 @@ This will:
 - Update vets-api-mockdata repository
 - Generate mock data tables
 - Update bundle dependencies
-- Start the Rails server in a new Hyper tab
+- Start the Rails server in a new terminal tab
 
 Expected output:
 ```
@@ -223,15 +223,15 @@ Rails server is running in the new terminal tab.
   Betamocks: enabled
 ```
 
-### Server Running in Hyper Tab
+### Server Running in Terminal Tab
 
-The script opens a new Hyper terminal tab where you can:
+The script opens a new terminal tab where you can:
 - Monitor Rails server logs
 - See incoming API requests
 - Watch for errors and warnings
 - See live reload messages when code changes
 
-To stop the server: Press `Ctrl+C` in the Hyper tab
+To stop the server: Press `Ctrl+C` in the terminal tab
 
 ---
 
