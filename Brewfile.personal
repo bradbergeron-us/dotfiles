@@ -3,11 +3,6 @@
 # on minimal/server. Install standalone: brew bundle --file=~/dotfiles/Brewfile.personal
 
 # ------------------
-# Git (GUI credential helper)
-# ------------------
-cask "git-credential-manager" # cross-platform credential helper — GitHub, GitHub Enterprise, Bitbucket
-
-# ------------------
 # Fonts
 # ------------------
 cask "font-fira-code"                  # Fira Code (editor font with ligatures)
@@ -22,6 +17,5 @@ cask "visual-studio-code"  # editor
 cask "postgres-app"        # Postgres.app — PostgreSQL with a macOS GUI
 cask "dbeaver-community"   # universal database GUI (Postgres, MySQL, SQLite, etc.)
 cask "ghostty"             # preferred terminal — GPU-accelerated, native macOS (config in config/ghostty/config)
-cask "hyper"               # fallback terminal built on web technologies (Tokyo Night theme configured in hyper.js)
 cask "github"              # GitHub Desktop — GUI for Git and GitHub
 cask "flux-app"            # f.lux — adjusts screen color temperature based on time of day to reduce eye strain
