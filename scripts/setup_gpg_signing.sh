@@ -19,6 +19,40 @@ if ! command -v gpg &>/dev/null; then
 fi
 success "GPG installed at $(which gpg)"
 
+# macOS: ensure a GUI pinentry (pinentry-mac) so passphrase prompts appear as a
+# dialog — this is what lets gpg-agent prompt even without a controlling TTY.
+# Idempotent; a no-op on non-macOS platforms.
+if [[ "$(uname)" == "Darwin" ]]; then
+  GNUPGHOME_DIR="${GNUPGHOME:-$HOME/.gnupg}"
+  AGENT_CONF="$GNUPGHOME_DIR/gpg-agent.conf"
+  mkdir -p "$GNUPGHOME_DIR"
+  chmod 700 "$GNUPGHOME_DIR"
+
+  PINENTRY_BIN="$(command -v pinentry-mac || true)"
+  if [[ -z "$PINENTRY_BIN" ]]; then
+    if command -v brew &>/dev/null; then
+      info "Installing pinentry-mac (GUI passphrase prompt)..."
+      brew install pinentry-mac || error "brew install pinentry-mac failed — install it manually."
+      PINENTRY_BIN="$(command -v pinentry-mac || true)"
+    else
+      error "pinentry-mac not found and Homebrew unavailable — install pinentry-mac manually."
+    fi
+  fi
+
+  if [[ -n "$PINENTRY_BIN" ]]; then
+    touch "$AGENT_CONF"
+    if grep -q '^pinentry-program' "$AGENT_CONF" 2>/dev/null; then
+      sed -i.bak "s|^pinentry-program.*|pinentry-program $PINENTRY_BIN|" "$AGENT_CONF"
+      rm -f "$AGENT_CONF.bak"
+    else
+      print "pinentry-program $PINENTRY_BIN" >> "$AGENT_CONF"
+    fi
+    chmod 600 "$AGENT_CONF"
+    gpgconf --kill gpg-agent &>/dev/null || true
+    success "gpg-agent configured to use $PINENTRY_BIN"
+  fi
+fi
+
 # Check for existing GPG keys
 info "Checking for existing GPG keys..."
 if gpg --list-secret-keys --keyid-format=long | grep -q "sec"; then

@@ -59,20 +59,18 @@
 [include]
 	path = ~/.config/git/local.gitconfig
 
-# Work organization 1 repositories — auto-loads org-specific email and signing key
-# Must be AFTER [commit] section to override gpgsign setting
-# Create ~/.config/git/work1.gitconfig from templates/config/git/work.gitconfig.template
-# Example: ~/Code/work1/ could be your primary employer or client
-[includeIf "gitdir:~/Code/work1/"]
-	path = ~/.config/git/work1.gitconfig
+# ── Per-directory identities ────────────────────────────────────────────────
+# Repos are organized under ~/Code/{personal,afs,va.gov}. The default [user]
+# block above is the PERSONAL identity (bergeron.bradley@gmail.com), so anything
+# under ~/Code/personal/ (and anywhere not matched below) uses it automatically.
+# The includeIf blocks must stay AFTER [commit] so they can override gpgsign.
 
-# Work organization 2 repositories — auto-loads org-specific email and signing key
-# Create ~/.config/git/work2.gitconfig from templates/config/git/work.gitconfig.template
-# Example: ~/Code/work2/ could be a secondary employer or client
-[includeIf "gitdir:~/Code/work2/"]
-	path = ~/.config/git/work2.gitconfig
+# AFS (Accenture Federal) repositories — Bitbucket, org email + signing key.
+# Create ~/.config/git/afs.gitconfig from templates/config/git/work.gitconfig.template
+[includeIf "gitdir:~/Code/afs/"]
+	path = ~/.config/git/afs.gitconfig
 
-# VA.gov repositories — auto-loads VA-specific email and signing key
-# Uses bradley.bergeron@va.gov for all repos in ~/Code/va.gov/
+# VA.gov repositories — GitHub Enterprise, VA email + signing key.
+# Create ~/.config/git/va.gitconfig from templates/config/git/work.gitconfig.template
 [includeIf "gitdir:~/Code/va.gov/"]
 	path = ~/.config/git/va.gitconfig

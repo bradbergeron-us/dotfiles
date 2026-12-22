@@ -32,6 +32,7 @@ brew "git-delta"               # syntax-highlighted diffs
 brew "lazygit"                 # terminal UI for git
 brew "gh"                      # GitHub CLI
 brew "gnupg"                   # GPG for signing commits
+brew "pinentry-mac"            # macOS GUI passphrase prompt for GPG
 
 # ------------------
 # Runtime management
