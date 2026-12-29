@@ -191,6 +191,23 @@ else
   info "VS Code not installed — skipping settings symlink"
 fi
 
+# iTerm2 Dynamic Profile — Tokyo Night + JetBrainsMono Nerd Font (ligatures).
+# Not in symlinks.map because iTerm2's profile directory contains a space
+# ("Application Support"), which the whitespace-split map parser can't represent.
+# Handled here like the VS Code block: a plain symlink into the app's support dir,
+# gated on the `gui` profile. iTerm2 picks the file up live (no restart). The user
+# still selects it once as the default profile (Settings → Profiles → Tokyo Night
+# → Other Actions → Set as Default). See docs/iterm2.md.
+if profile_includes "$_PROFILE" gui; then
+  ITERM_PROFILES_DIR="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+  mkdir -p "$ITERM_PROFILES_DIR"
+  symlink "$DOTFILES_DIR/config/iterm2/tokyonight.json" "$ITERM_PROFILES_DIR/tokyonight.json"
+  success "iTerm2 Tokyo Night dynamic profile linked"
+else
+  info "skip      iTerm2 dynamic profile  (not in profile $_PROFILE)"
+  (( _skipped++ )) || true
+fi
+
 echo ""
 echo "  ─────────────────────────────────────────────────"
 success "${_linked} linked  ·  ${_current} current  ·  ${_backed} backed up  ·  ${_skipped} skipped"

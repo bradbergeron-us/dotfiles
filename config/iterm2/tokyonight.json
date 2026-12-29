@@ -1,0 +1,188 @@
+{
+  "_comment": "iTerm2 Dynamic Profile — Tokyo Night + JetBrainsMono Nerd Font with ligatures. Symlinked to ~/Library/Application Support/iTerm2/DynamicProfiles/tokyonight.json by install.sh (gui profiles). iTerm2 loads it live; no restart needed. Colors mirror config/ghostty/config. Select it once via Settings -> Profiles -> Tokyo Night -> Other Actions -> Set as Default. See docs/iterm2.md.",
+  "Profiles": [
+    {
+      "Name": "Tokyo Night",
+      "Guid": "tokyonight-dotfiles-0001",
+      "Normal Font": "JetBrainsMonoNF-Regular 14",
+      "Non Ascii Font": "JetBrainsMonoNF-Regular 14",
+      "Use Non-ASCII Font": true,
+      "ASCII Ligatures": true,
+      "Non-ASCII Ligatures": true,
+      "Horizontal Spacing": 1,
+      "Vertical Spacing": 1,
+      "Use Bold Font": true,
+      "Use Bright Bold": true,
+      "Use Italic Font": true,
+      "Minimum Contrast": 0,
+      "Background Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.101961,
+        "Green Component": 0.105882,
+        "Blue Component": 0.14902
+      },
+      "Foreground Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.752941,
+        "Green Component": 0.792157,
+        "Blue Component": 0.960784
+      },
+      "Cursor Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.752941,
+        "Green Component": 0.792157,
+        "Blue Component": 0.960784
+      },
+      "Cursor Text Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.101961,
+        "Green Component": 0.105882,
+        "Blue Component": 0.14902
+      },
+      "Selection Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.2,
+        "Green Component": 0.27451,
+        "Blue Component": 0.486275
+      },
+      "Selected Text Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.752941,
+        "Green Component": 0.792157,
+        "Blue Component": 0.960784
+      },
+      "Bold Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.752941,
+        "Green Component": 0.792157,
+        "Blue Component": 0.960784
+      },
+      "Link Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.478431,
+        "Green Component": 0.635294,
+        "Blue Component": 0.968627
+      },
+      "Ansi 0 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.082353,
+        "Green Component": 0.086275,
+        "Blue Component": 0.117647
+      },
+      "Ansi 1 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.968627,
+        "Green Component": 0.462745,
+        "Blue Component": 0.556863
+      },
+      "Ansi 2 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.619608,
+        "Green Component": 0.807843,
+        "Blue Component": 0.415686
+      },
+      "Ansi 3 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.878431,
+        "Green Component": 0.686275,
+        "Blue Component": 0.407843
+      },
+      "Ansi 4 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.478431,
+        "Green Component": 0.635294,
+        "Blue Component": 0.968627
+      },
+      "Ansi 5 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.733333,
+        "Green Component": 0.603922,
+        "Blue Component": 0.968627
+      },
+      "Ansi 6 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.490196,
+        "Green Component": 0.811765,
+        "Blue Component": 1.0
+      },
+      "Ansi 7 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.662745,
+        "Green Component": 0.694118,
+        "Blue Component": 0.839216
+      },
+      "Ansi 8 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.254902,
+        "Green Component": 0.282353,
+        "Blue Component": 0.407843
+      },
+      "Ansi 9 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.968627,
+        "Green Component": 0.462745,
+        "Blue Component": 0.556863
+      },
+      "Ansi 10 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.619608,
+        "Green Component": 0.807843,
+        "Blue Component": 0.415686
+      },
+      "Ansi 11 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.878431,
+        "Green Component": 0.686275,
+        "Blue Component": 0.407843
+      },
+      "Ansi 12 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.478431,
+        "Green Component": 0.635294,
+        "Blue Component": 0.968627
+      },
+      "Ansi 13 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.733333,
+        "Green Component": 0.603922,
+        "Blue Component": 0.968627
+      },
+      "Ansi 14 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.490196,
+        "Green Component": 0.811765,
+        "Blue Component": 1.0
+      },
+      "Ansi 15 Color": {
+        "Color Space": "sRGB",
+        "Alpha Component": 1,
+        "Red Component": 0.752941,
+        "Green Component": 0.792157,
+        "Blue Component": 0.960784
+      }
+    }
+  ]
+}
