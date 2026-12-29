@@ -189,6 +189,7 @@ Stored at `~/.config/dotfiles/profile`; precedence is `--profile` flag > `DOTFIL
 | `home/gitignore_global` | `~/.gitignore_global` | Global ignores — macOS, editors, Java, Go |
 | `home/tmux.conf` | `~/.tmux.conf` | tmux — `C-a` prefix, vim keys, TPM plugins |
 | `config/ghostty/config` | `~/.config/ghostty/config` | **Ghostty (preferred terminal)** — Tokyo Night, JetBrains Mono Nerd Font ([setup](docs/ghostty.md)) |
+| `config/iterm2/tokyonight.json` | `~/Library/Application Support/iTerm2/DynamicProfiles/` | iTerm2 dynamic profile — Tokyo Night + JetBrainsMono Nerd Font with ligatures ([setup](docs/iterm2.md)) |
 | `config/starship.toml` | `~/.config/starship.toml` | Starship prompt config |
 | `config/mise.toml` | `~/.config/mise/config.toml` | Global runtime versions (Ruby, Node, Java, Python, Go) |
 | `config/direnvrc` | `~/.config/direnv/direnvrc` | Shared `layout python` / `layout node` helpers |
@@ -447,6 +448,7 @@ The full documentation site is published at **<https://bradbergeron-us.github.io
 | [dotfiles CLI](docs/cli.md) | The unified `dotfiles` command — subcommands, delegation, and `doctor` |
 | [Zsh Configuration](docs/zsh.md) | Modular zsh layout — `home/zsh/` modules, loading, local overrides, validation |
 | [Ghostty](docs/ghostty.md) | Preferred terminal — install, validation, local overrides |
+| [iTerm2](docs/iterm2.md) | iTerm2 Tokyo Night profile — ligatures, Nerd Font, set as default |
 | [Work Machine](docs/work-machine.md) | Additional work topics — Brewfile.work, zshrc.local, direnv, NVM migration |
 | [Complete Work Setup Guide](docs/work-setup-complete.md) | **End-to-end work machine setup** — from fresh macOS to production-ready |
 | [Claude Code SSL Fix](docs/claude-code-ssl-fix.md) | Resolving Claude Code SSL/certificate issues behind a corporate proxy |

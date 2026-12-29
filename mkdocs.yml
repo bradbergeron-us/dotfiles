@@ -110,6 +110,7 @@ nav:
       - dotfiles CLI: cli.md
       - Zsh Configuration: zsh.md
       - Ghostty: ghostty.md
+      - iTerm2: iterm2.md
       - Tool Reference: tools.md
       - Shell Performance: performance.md
       - Troubleshooting: troubleshooting.md
